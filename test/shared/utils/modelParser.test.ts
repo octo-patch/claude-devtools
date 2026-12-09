@@ -20,6 +20,15 @@ describe('modelParser', () => {
       expect(parseModelString('unsupported-model')).toBeNull();
     });
 
+    it('should parse MiniMax-M4', () => {
+      expect(parseModelString('MiniMax-M4')).toEqual({
+        name: 'MiniMax-M4',
+        family: 'minimax',
+        majorVersion: 4,
+        minorVersion: null,
+      });
+    });
+
     it('should parse MiniMax-M3.1-Flash', () => {
       expect(parseModelString('MiniMax-M3.1-Flash')).toEqual({
         name: 'MiniMax-M3.1-Flash',

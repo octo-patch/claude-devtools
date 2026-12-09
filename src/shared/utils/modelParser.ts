@@ -29,6 +29,12 @@ const MINIMAX_MODELS: Record<string, ModelInfo> = {
     majorVersion: 3,
     minorVersion: 1,
   },
+  'minimax-m4': {
+    name: 'MiniMax-M4',
+    family: 'minimax',
+    majorVersion: 4,
+    minorVersion: null,
+  },
   'minimax-m3': {
     name: 'MiniMax-M3',
     family: 'minimax',
