@@ -1,28 +1,30 @@
-import { describe, expect, it } from 'vitest';
+import { resolve } from 'path';
+import { beforeAll, describe, expect, it } from 'vitest';
 
+import { ProjectScanner } from '@main/services/discovery/ProjectScanner';
+import { SubagentResolver } from '@main/services/discovery/SubagentResolver';
 import { extractSubagentModels } from '@renderer/utils/modelExtractor';
 import { parseModelString } from '@shared/utils/modelParser';
 
 import type { Process } from '@renderer/types/data';
 
 describe('extractSubagentModels', () => {
-  const process = {
-    messages: [
-      { type: 'user', model: 'MiniMax-M3' },
-      { type: 'assistant', model: '<synthetic>' },
-      { type: 'assistant', model: 'custom-unknown' },
-      { type: 'assistant', model: 'MiniMax-M4' },
-      { type: 'assistant', model: 'MiniMax-M3' },
-    ],
-  } as Process;
+  let processes: Process[];
+  beforeAll(async () => {
+    const projectsDir = resolve(__dirname, '../../fixtures');
+    const todosDir = resolve(projectsDir, 'todos');
+    const resolver = new SubagentResolver(new ProjectScanner(projectsDir, todosDir));
+    processes = await resolver.resolveSubagents('project', 'session', []);
+    expect(processes).toHaveLength(1);
+  });
 
   it('uses the first recognized assistant model, even after an unknown model', () => {
-    expect(extractSubagentModels([process, process], null)).toEqual([
+    expect(extractSubagentModels([...processes, ...processes], null)).toEqual([
       parseModelString('MiniMax-M4'),
     ]);
   });
 
   it('keeps a subagent using the main model out of the list', () => {
-    expect(extractSubagentModels([process], parseModelString('MiniMax-M4'))).toEqual([]);
+    expect(extractSubagentModels(processes, parseModelString('MiniMax-M4'))).toEqual([]);
   });
 });
