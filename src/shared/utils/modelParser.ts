@@ -67,9 +67,8 @@ export function parseModelString(model: string | undefined): ModelInfo | null {
 
   const normalized = model.toLowerCase().trim();
 
-  const miniMaxModel = MINIMAX_MODELS[normalized];
-  if (miniMaxModel) {
-    return { ...miniMaxModel };
+  if (Object.prototype.hasOwnProperty.call(MINIMAX_MODELS, normalized)) {
+    return { ...MINIMAX_MODELS[normalized] };
   }
 
   // Must start with "claude"

@@ -20,6 +20,10 @@ describe('modelParser', () => {
       expect(parseModelString('unsupported-model')).toBeNull();
     });
 
+    it.each(['constructor', '__proto__'])('rejects inherited catalog property %s', (id) => {
+      expect(parseModelString(id)).toBeNull();
+    });
+
     it('should parse MiniMax-M4', () => {
       expect(parseModelString('MiniMax-M4')).toEqual({
         name: 'MiniMax-M4',
